@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chenobie Designs — Handmade by Chenoa Landry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Handmade embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins by Chenobie, an Indigenous artist in Portland, Oregon. Made to order — commission a piece." />
+<link rel="canonical" href="https://chenobiedesigns.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Chenobie Designs — Handmade by Chenoa Landry" />
+<meta property="og:description" content="Handmade embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins by Chenobie, an Indigenous artist in Portland, Oregon." />
+<meta property="og:image" content="https://chenobiedesigns.com/assets/chenobie-portrait.jpg" />
+<meta property="og:url" content="https://chenobiedesigns.com/" />
+<!-- GA4: replace G-XXXXXXXXXX (both lines) with the real measurement ID from analytics.google.com -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep-teal:#396A5D; --muted-teal:#829B87; --linen:#FFF5EB; --linen-warm:#f6e9d8; --linen-deep:#efddc4;
+    --fuchsia-plum:#B35680; --dark-amaranth:#66142A; --ink:#1f1410;
+    --ink-soft:rgba(31,20,16,.78); --ink-faint:rgba(31,20,16,.52); --line:rgba(31,20,16,.14);
+    --serif:"Playfair Display", serif; --sans:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--linen);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  ::selection{background:var(--fuchsia-plum);color:var(--linen)}
+
+  .container{max-width:1280px;margin:0 auto;padding:0 44px}
+  @media (max-width:700px){.container{padding:0 22px}}
+
+  .display{font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.02em}
+  .display em{font-style:italic;color:var(--fuchsia-plum)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--deep-teal)}
+  .eyebrow.linen{color:rgba(255,245,235,.72)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;font-weight:500;text-transform:uppercase;transition:all .25s ease;border:1px solid transparent;cursor:pointer}
+  .btn .arr{transition:transform .25s ease}.btn:hover .arr{transform:translateX(4px)}
+  .btn-ink{background:var(--ink);color:var(--linen)}.btn-ink:hover{background:var(--dark-amaranth)}
+  .btn-plum{background:var(--fuchsia-plum);color:var(--linen)}.btn-plum:hover{background:var(--dark-amaranth)}
+  .btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:var(--linen)}
+  .btn-line-linen{border-color:rgba(255,245,235,.55);color:var(--linen)}.btn-line-linen:hover{background:var(--linen);color:var(--ink)}
+  .btn-linen{background:var(--linen);color:var(--ink)}.btn-linen:hover{background:#f4b6cd;color:var(--ink)}
+
+  .ph{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(31,20,16,.05) 0 1px,transparent 1px 12px),linear-gradient(180deg,var(--linen-warm),#ede0cd);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:20px}
+  .ph.dark{background:repeating-linear-gradient(135deg,rgba(255,245,235,.06) 0 1px,transparent 1px 12px),linear-gradient(180deg,#2f5a4e,#244639);color:rgba(255,245,235,.6)}
+  .ph.plum{background:repeating-linear-gradient(135deg,rgba(255,245,235,.08) 0 1px,transparent 1px 12px),linear-gradient(180deg,#b35680,#92456a);color:rgba(255,245,235,.72)}
+  .ph.amaranth{background:repeating-linear-gradient(135deg,rgba(255,245,235,.08) 0 1px,transparent 1px 12px),linear-gradient(180deg,#66142A,#481020);color:rgba(255,245,235,.62)}
+  .ph .ph-label{background:rgba(31,20,16,.55);color:var(--linen);padding:5px 11px;border-radius:999px;position:relative;z-index:2}
+  .ph.dark .ph-label,.ph.plum .ph-label,.ph.amaranth .ph-label{background:rgba(0,0,0,.3)}
+  .ph.has-photo{background:#1a0d12;padding:0}
+  .ph.has-photo .ph-label{display:none}
+  .ph.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---- nav ---- */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(255,245,235,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.top .inner{max-width:1280px;margin:0 auto;padding:16px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  nav.top .brand{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.01em}
+  nav.top .brand em{font-style:italic;color:var(--fuchsia-plum)}
+  nav.top .links{display:flex;gap:26px;align-items:center}
+  nav.top a.lnk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:color .2s ease}
+  nav.top a.lnk:hover{color:var(--fuchsia-plum)}
+  nav.top a.cta{color:var(--fuchsia-plum)}
+  @media (max-width:820px){nav.top .links a.lnk:not(.cta){display:none}nav.top .inner{padding:14px 22px}}
+
+  /* ---- HERO · asymmetric split, purple ground ---- */
+  .hero{padding:64px 0 76px;background:var(--dark-amaranth);color:var(--linen)}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .hero .hello{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f4b6cd;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+  .hero .hello::before{content:"";width:32px;height:1px;background:rgba(255,245,235,.4)}
+  .hero h1{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.025em;line-height:1;color:var(--linen)}
+  .hero h1 em{color:#f4b6cd}
+  .hero p.lede{font-family:var(--serif);font-size:clamp(19px,1.9vw,26px);line-height:1.45;color:rgba(255,245,235,.85);max-width:520px;margin-top:28px}
+  .hero p.lede em{font-style:italic;color:#f4b6cd}
+  .hero .actions{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .locale{margin-top:38px;padding-top:24px;border-top:1px solid rgba(255,245,235,.2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,245,235,.65);display:flex;gap:16px;flex-wrap:wrap}
+  .hero .portrait{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(0,0,0,.5)}
+  .hero .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
+  .hero .portrait .stamp{position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;color:var(--linen);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4));z-index:1}
+  @media (max-width:900px){.hero{padding:44px 0 56px}.hero .grid{grid-template-columns:1fr;gap:40px}.hero .portrait{max-width:420px}}
+
+  /* ---- Gallery · horizontal scroll + arrows ---- */
+  .work-sec{padding:80px 0;background:var(--linen-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .work-head h2{font-size:clamp(34px,4.4vw,60px)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter{padding:9px 15px;border-radius:999px;background:transparent;border:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .2s ease}
+  .filter:hover{border-color:var(--ink)}
+  .filter.active{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  .grail{position:relative}
+  .gallery{display:grid;grid-auto-flow:column;grid-auto-columns:360px;gap:22px;overflow-x:auto;padding-bottom:22px;scroll-snap-type:x mandatory;scrollbar-color:var(--muted-teal) transparent}
+  .gallery::-webkit-scrollbar{height:7px}.gallery::-webkit-scrollbar-thumb{background:var(--muted-teal);border-radius:8px}
+  .gcard{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;cursor:pointer}
+  .gcard .media{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:2px}
+  .gcard .media .ph{position:absolute;inset:0;transition:transform .6s ease}
+  .gcard:hover .media .ph{transform:scale(1.05)}
+  .gcard .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gcard:hover .media img{transform:scale(1.05)}
+  .gcard .badge{position:absolute;top:12px;left:12px;background:var(--linen);padding:5px 11px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+  .gcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .gcard .nm{font-family:var(--serif);font-size:22px;letter-spacing:-.01em;line-height:1.2}
+  .gcard .nm em{font-style:italic;color:var(--fuchsia-plum)}
+  .gcard .yr{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
+  .gcard .meta{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .gcard .ask{margin-top:4px;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);position:relative}
+  .gcard .ask::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transition:background .2s ease}
+  .gcard:hover .ask,.gcard:hover .ask::after{color:var(--fuchsia-plum);background:var(--fuchsia-plum)}
+  .gallery-foot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .gallery-foot .info{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .gallery-foot .controls{display:flex;gap:8px}
+  .gallery-foot button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s ease}
+  .gallery-foot button:hover{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+
+  /* ---- OPB feature ---- */
+  .opb{padding:104px 0;background:var(--ink);color:var(--linen)}
+  .opb .label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,245,235,.6);flex-wrap:wrap;gap:12px}
+  .opb-grid{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center}
+  .opb h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+  .opb h3 em{font-style:italic;color:#f4b6cd}
+  .opb p{color:rgba(255,245,235,.78);font-size:16px;line-height:1.7;max-width:520px}
+  .opb .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .opb-frame{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:2px}
+  .opb-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .opb-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));z-index:1}
+  .opb-frame .pill{position:absolute;bottom:18px;left:18px;z-index:2;background:#f4b6cd;color:var(--ink);padding:6px 13px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+  @media (max-width:900px){.opb{padding:72px 0}.opb-grid{grid-template-columns:1fr;gap:32px}.opb-frame{max-width:420px}}
+
+  /* ---- Commission ---- */
+  .commission{padding:104px 0;background:var(--linen-warm)}
+  .commission .container{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  .commission h2{font-size:clamp(32px,4.2vw,54px);margin:12px 0 20px}
+  .commission h2 em{color:var(--fuchsia-plum)}
+  .commission .lhs p{font-size:17px;line-height:1.7;color:var(--ink-soft)}
+  .commission ol{margin-top:28px;list-style:none;display:flex;flex-direction:column;gap:14px}
+  .commission ol li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+  .commission ol .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fuchsia-plum)}
+  .commission ol .t{font-family:var(--serif);font-size:18px;line-height:1.35}
+  .commission ol .t small{display:block;font-family:var(--sans);font-size:14px;color:var(--ink-soft);font-style:normal;margin-top:3px;line-height:1.6}
+  form.col{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--linen);padding:40px;border-radius:2px}
+  form.col .field{display:flex;flex-direction:column;gap:8px}
+  form.col .field.full{grid-column:1/-1}
+  form.col label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  form.col input,form.col select,form.col textarea{padding:14px 16px;border:1px solid var(--line);background:#fff;font-family:var(--sans);font-size:15px;color:var(--ink);border-radius:2px;transition:border-color .2s ease}
+  form.col textarea{min-height:120px;resize:vertical}
+  form.col input:focus,form.col select:focus,form.col textarea:focus{outline:none;border-color:var(--fuchsia-plum)}
+  form.col .chips{display:flex;gap:8px;flex-wrap:wrap}
+  form.col .chip{padding:9px 14px;border-radius:999px;border:1px solid rgba(31,20,16,.2);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;transition:all .2s ease;user-select:none}
+  form.col .chip.on{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  form.col .actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+  form.col .note{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  @media (max-width:900px){.commission{padding:72px 0}.commission .container{grid-template-columns:1fr;gap:36px}form.col{grid-template-columns:1fr;padding:26px}}
+
+  /* ---- Footer ---- */
+  footer{background:var(--ink);color:var(--linen);padding:72px 0 30px}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,245,235,.12)}
+  footer .brand{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em;color:var(--linen);margin-bottom:14px;display:block}
+  footer .brand em{font-style:italic;color:#f4b6cd}
+  footer p{color:rgba(255,245,235,.62);font-size:14px;line-height:1.7;max-width:320px}
+  footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,245,235,.5);margin-bottom:16px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  footer a{color:rgba(255,245,235,.85);font-size:14px;transition:color .2s ease}
+  footer a:hover{color:#f4b6cd}
+  .foot-meta{margin-top:30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,245,235,.5)}
+  @media (max-width:820px){.foot-top{grid-template-columns:1fr 1fr;gap:30px}}
+</style>
+</head>
+<body data-screen-label="D2 · Maker">
+
+<!-- nav -->
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="#"><span>Chenobie</span> <em>Designs</em></a>
+    <div class="links">
+      <a class="lnk" href="#work">Work</a>
+      <a class="lnk" href="#opb">Community</a>
+      <a class="lnk" href="https://instagram.com/_chenobie_" target="_blank" rel="noopener">@_chenobie_</a>
+      <a class="lnk cta" href="#commission">Inquire →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO · asymmetric -->
+<header class="hero">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <p class="hello">Hi, I'm Chenobie</p>
+        <h1 class="display">Welcome to my <em>studio.</em></h1>
+        <p class="lede">I'm an Indigenous artist in Portland. I make embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins from my home studio, one piece at a time.</p>
+        <div class="actions">
+          <a class="btn btn-linen" href="#work">Browse the work <span class="arr">→</span></a>
+          <a class="btn btn-line-linen" href="#commission">Commission a piece</a>
+        </div>
+        <div class="locale">
+          <span>Portland, Oregon</span>
+          <span>Puyallup &amp; Ojibwe</span>
+          <span>Made to order</span>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/chenobie-portrait.jpg" alt="Portrait of Chenobie" />
+        <div class="stamp"><span>Chenobie</span><span>Est. 2018</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- WORK · horizontal scroll -->
+<section class="work-sec" id="work">
+  <div class="container">
+    <div class="work-head">
+      <div>
+        <span class="eyebrow">Selected work · 2020–2026</span>
+        <h2 class="display" style="margin-top:10px">Recent <em>pieces.</em></h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-cat="all">All</button>
+        <button class="filter" data-cat="embroidery">Embroidery</button>
+        <button class="filter" data-cat="ribbon">Ribbon</button>
+        <button class="filter" data-cat="bead">Jewelry</button>
+        <button class="filter" data-cat="leather">Leather</button>
+        <button class="filter" data-cat="mocs">Moccasins</button>
+      </div>
+    </div>
+    <div class="grail">
+      <div class="gallery" id="gallery"></div>
+    </div>
+    <div class="gallery-foot">
+      <span class="info" id="counter">8 pieces</span>
+      <div class="controls">
+        <button id="prevG" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button id="nextG" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPB -->
+<section class="opb" id="opb">
+  <div class="container">
+    <div class="label-row">
+      <span>Featured in Oregon Public Broadcasting</span>
+      <span>March 30, 2024</span>
+    </div>
+    <div class="opb-grid">
+      <div>
+        <span class="eyebrow linen">Community · Barbie's Village PDX</span>
+        <h3 style="margin-top:14px">A church gave <em>4,800 sq. ft.</em> back to Native families in Portland.</h3>
+        <p>Beyond the studio, I'm a contributor to Barbie's Village PDX, a Native-led project under the Future Generations Collaborative, and a certified Native doula. In 2024 OPB covered the moment Laurelhurst Presbyterian returned the property to the community, one of the few Land Back projects in the city.</p>
+        <div class="actions">
+          <a class="btn btn-plum" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">Read the article <span class="arr">→</span></a>
+          <a class="btn btn-line-linen" href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener">Visit Barbie's Village</a>
+        </div>
+      </div>
+      <a class="opb-frame" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">
+        <img src="assets/chenobie-portrait.jpg" alt="Chenobie featured in the OPB article" />
+        <span class="pill">OPB · Land Back</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION -->
+<section class="commission" id="commission">
+  <div class="container">
+    <div class="lhs">
+      <span class="eyebrow">Custom orders</span>
+      <h2 class="display">Let's make <em>something.</em></h2>
+      <p>Tell me what you have in mind. The occasion, the timing, anything that inspires the piece. I read every note and reply within a week.</p>
+      <ol>
+        <li><span class="num">01</span><span class="t">Send a note<small>Share the occasion, sizes, colors, references.</small></span></li>
+        <li><span class="num">02</span><span class="t">We design together<small>I sketch, you respond. A 30% deposit holds your spot.</small></span></li>
+        <li><span class="num">03</span><span class="t">Three to eight weeks<small>I'll send photos as the piece comes together.</small></span></li>
+      </ol>
+    </div>
+    <!-- Formspree: replace FORM_ID with the real form id from formspree.io -->
+    <form class="col" id="cf" action="https://formspree.io/f/FORM_ID" method="POST">
+      <div class="field"><label>Your name</label><input type="text" name="name" placeholder="First and last" required /></div>
+      <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@email.com" required /></div>
+      <div class="field full"><label>What are you dreaming about?</label>
+        <div class="chips" id="cfChips">
+          <span class="chip" data-v="embroidery">Embroidery</span>
+          <span class="chip" data-v="ribbon">Ribbon apparel</span>
+          <span class="chip" data-v="jewelry">Beaded jewelry</span>
+          <span class="chip" data-v="leather">Studded leather</span>
+          <span class="chip" data-v="moccasins">Moccasins</span>
+          <span class="chip" data-v="other">Something else</span>
+        </div>
+      </div>
+      <div class="field"><label>Occasion</label>
+        <select name="occasion"><option>Pick one</option><option>Graduation</option><option>Wedding</option><option>Ceremony</option><option>Powwow / regalia</option><option>Gift</option><option>For myself</option></select>
+      </div>
+      <div class="field"><label>Budget</label>
+        <select name="budget"><option>Open / not sure</option><option>Under $200</option><option>$200 to $500</option><option>$500 to $1,000</option><option>$1,000+</option></select>
+      </div>
+      <div class="field full"><label>Tell me more</label><textarea name="message" placeholder="Sizes, colors, references, family stories you'd like woven in."></textarea></div>
+      <div class="actions">
+        <span class="note">Response · 3 to 5 days</span>
+        <button class="btn btn-ink" type="submit">Send inquiry <span class="arr">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#"><span>Chenobie</span> <em>Designs</em></a>
+        <p>Handmade embroidery, ribbon work, beadwork, and tooled leather from a home studio in Portland, Oregon.</p>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#commission">Commissions</a></li>
+          <li><a href="#opb">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener">Barbie's Village PDX</a></li>
+          <li><a href="#opb">Native doula work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@chenobiedesigns.com">hello@chenobiedesigns.com</a></li>
+          <li><a href="https://instagram.com/_chenobie_" target="_blank" rel="noopener">Instagram · @_chenobie_</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Chenobie Designs · Handmade in Portland, OR</span>
+      <span>Puyallup · Ojibwe</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const PIECES = [
+    { cat:'bead-leather',name:'Wildrose Beaded Panel',    meta:'Beaded leatherwork',    year:'2024', tag:'Featured', img:'assets/work-beaded-panel.jpg' },
+    { cat:'bead',        name:'Dentillium Shell Earrings',meta:'Dentillium · cut beads',year:'2023', tag:null,       img:'assets/work-dentillium.jpg' },
+    { cat:'embroidery',  name:'Rainbow Bandolier Bag',    meta:'Denim · ribbon',        year:'2020', tag:'Sold',     img:'assets/work-denim-bandolier.jpg' },
+    { cat:'leather',     name:'Brass Studded Belt',       meta:'Hand-set brass studs',  year:'2024', tag:null,       img:'assets/work-studded-belt.jpg' },
+    { cat:'embroidery',  name:'Grogu Wool Crossbody',     meta:'Embroidered wool',      year:'2021', tag:null,       img:'assets/work-pink-embroidered-bag.jpg' },
+    { cat:'ribbon',      name:'Three Sisters Skirt',      meta:'Ribbon · cotton',       year:'2025', tag:null,       ph:'plum' },
+    { cat:'mocs',        name:'Hand-Beaded Moccasins',    meta:'Brain-tan hide',        year:'2024', tag:null,       ph:'dark' },
+    { cat:'bead',        name:'Bear Paw Medallion',       meta:'Beaded · hide back',    year:'2025', tag:'New',      ph:'amaranth' },
+  ];
+  const gallery = document.getElementById('gallery');
+  const filters = document.getElementById('filters');
+  const counter = document.getElementById('counter');
+  let active='all';
+  function render(){
+    const list = active==='all'?PIECES:PIECES.filter(p=>p.cat===active);
+    gallery.innerHTML = list.map(p=>`
+      <article class="gcard">
+        <div class="media">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${p.name}</span></div>`}
+          ${p.tag?`<span class="badge">${p.tag}</span>`:''}
+        </div>
+        <div class="row"><div class="nm">${p.name}</div><div class="yr">${p.year}</div></div>
+        <div class="meta">${p.meta}</div>
+        <button class="ask">Inquire to purchase →</button>
+      </article>
+    `).join('');
+    counter.textContent = `${list.length} ${list.length===1?'piece':'pieces'}`;
+  }
+  filters.addEventListener('click',e=>{
+    const b=e.target.closest('.filter');if(!b)return;
+    filters.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');active=b.dataset.cat;render();
+    gallery.scrollTo({left:0,behavior:'smooth'});
+  });
+  document.getElementById('prevG').onclick=()=>gallery.scrollBy({left:-382,behavior:'smooth'});
+  document.getElementById('nextG').onclick=()=>gallery.scrollBy({left:382,behavior:'smooth'});
+
+  document.getElementById('cfChips').addEventListener('click',e=>{
+    const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('on');
+  });
+  document.getElementById('cf').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const form=e.target, btn=form.querySelector('button[type=submit]');
+    const data=new FormData(form);
+    data.append('interests',[...form.querySelectorAll('.chip.on')].map(c=>c.dataset.v).join(', ')||'not specified');
+    btn.disabled=true;btn.textContent='Sending\u2026';
+    try{
+      const res=await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+      if(!res.ok)throw new Error(res.status);
+      if(typeof gtag==='function')gtag('event','generate_lead');
+      form.innerHTML='<div style="grid-column:1/-1;padding:44px 16px;text-align:center;font-family:Playfair Display,serif;font-style:italic;font-size:26px;color:var(--deep-teal)">Thank you. I\u2019ll be in touch within the week.</div>';
+    }catch(err){
+      btn.disabled=false;btn.innerHTML='Send inquiry <span class="arr">\u2192</span>';
+      let msg=form.querySelector('.form-error');
+      if(!msg){msg=document.createElement('span');msg.className='form-error note';msg.style.color='var(--dark-amaranth)';form.querySelector('.actions').prepend(msg);}
+      msg.textContent='Something went wrong \u2014 please email hello@chenobiedesigns.com';
+    }
+  });
+  render();
+</script>
+</body>
+</html>
