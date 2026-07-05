@@ -5,7 +5,7 @@ Single-page static marketing site for Chenobie Designs (Chenoa Landry — Indige
 ## Architecture
 - **No build step, no framework.** `index.html` is the entire site — inline CSS/JS. Deploy = push to `main` (Pages serves from main/root). Don't introduce a framework, bundler, or CI unless the site grows beyond one page.
 - `assets/` — all images, referenced by relative path from `index.html`.
-- `docs/design-handoff.md` — the design spec of record: tokens, colors, typography, per-section layout specs. Read it before changing any visual styling; colors/spacing/copy are client-approved and pixel-final.
+- Design spec of record (tokens, colors, typography, per-section layout specs): `local notes (outside this repo)` (kept out of this public repo). Read it before changing any visual styling; colors/spacing/copy are client-approved and pixel-final.
 - `CNAME` — custom domain for Pages. Don't delete or rename.
 
 ## Key locations in index.html
