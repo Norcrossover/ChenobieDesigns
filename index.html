@@ -483,28 +483,25 @@
   gallery.addEventListener('scroll',updateControls,{passive:true});
   window.addEventListener('resize',updateControls);
 
-  /* drag-to-scroll */
-  let down=false,startX=0,startScroll=0,moved=0;
-  gallery.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'&&e.button!==0)return;
-    down=true;moved=0;startX=e.clientX;startScroll=gallery.scrollLeft;
-    gallery.setPointerCapture(e.pointerId);
+  /* mouse drag-to-scroll (desktop); touch uses native scroll */
+  let dDown=false,dStartX=0,dScroll=0,dMoved=0;
+  gallery.addEventListener('mousedown',e=>{
+    if(e.button!==0)return;
+    dDown=true;dMoved=0;dStartX=e.clientX;dScroll=gallery.scrollLeft;
   });
-  gallery.addEventListener('pointermove',e=>{
-    if(!down)return;
-    const dx=e.clientX-startX;
-    if(Math.abs(dx)>4){gallery.classList.add('dragging');moved=Math.abs(dx);}
-    gallery.scrollLeft=startScroll-dx;
+  window.addEventListener('mousemove',e=>{
+    if(!dDown)return;
+    const dx=e.clientX-dStartX;
+    if(Math.abs(dx)>5){dMoved=Math.max(dMoved,Math.abs(dx));gallery.classList.add('dragging');}
+    gallery.scrollLeft=dScroll-dx;
   });
-  function endDrag(){ if(!down)return; down=false; gallery.classList.remove('dragging'); }
-  gallery.addEventListener('pointerup',endDrag);
-  gallery.addEventListener('pointercancel',endDrag);
+  window.addEventListener('mouseup',()=>{ if(dDown){dDown=false;gallery.classList.remove('dragging');} });
 
-  /* open lightbox (ignore if it was a drag) */
+  /* open the lightbox on a real click/tap (suppressed right after a drag) */
   gallery.addEventListener('click',e=>{
-    const card=e.target.closest('.gcard');if(!card)return;
-    if(moved>6){moved=0;return;}
-    openLB(+card.dataset.i);
+    if(dMoved>6){dMoved=0;return;}
+    const card=e.target.closest('.gcard');
+    if(card)openLB(+card.dataset.i);
   });
   gallery.addEventListener('keydown',e=>{
     const card=e.target.closest('.gcard');if(!card)return;
