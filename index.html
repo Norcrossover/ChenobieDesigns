@@ -229,7 +229,7 @@
         <button class="filter" data-cat="ribbon">Ribbon</button>
         <button class="filter" data-cat="bead">Jewelry</button>
         <button class="filter" data-cat="leather">Leather</button>
-        <button class="filter" data-cat="mocs">Moccasins</button>
+        <!-- <button class="filter" data-cat="mocs">Moccasins</button> -->
       </div>
     </div>
     <div class="grail">
@@ -338,7 +338,7 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:hello@chenobiedesigns.com">hello@chenobiedesigns.com</a></li>
+          <li><a href="mailto:chenobie.designs@gmail.com">chenobie.designs@gmail.com</a></li>
           <li><a href="https://instagram.com/_chenobie_" target="_blank" rel="noopener">Instagram · @_chenobie_</a></li>
         </ul>
       </div>
@@ -357,9 +357,10 @@
     { cat:'ribbon',      name:'Rose Ribbon Dress',        meta:'Ribbon apparel · appliqué',year:'2025',tag:null,     img:'assets/work-rose-dress.jpg' },
     { cat:'leather',     name:'Brass Studded Belt',       meta:'Hand-set brass studs',  year:'2024', tag:null,       img:'assets/work-studded-belt.jpg' },
     { cat:'bead',        name:'Beaded Hummingbird',       meta:'Cut-bead appliqué',     year:'2024', tag:null,       img:'assets/work-hummingbird.jpg' },
-    { cat:'ribbon',      name:'Three Sisters Skirt',      meta:'Ribbon · cotton',       year:'2025', tag:null,       ph:'plum' },
-    { cat:'mocs',        name:'Hand-Beaded Moccasins',    meta:'Brain-tan hide',        year:'2024', tag:null,       ph:'dark' },
-    { cat:'bead',        name:'Bear Paw Medallion',       meta:'Beaded · hide back',    year:'2025', tag:'New',      ph:'amaranth' },
+    // Photo-less placeholders — re-enable (and restore the Moccasins filter) once real photos exist:
+    // { cat:'ribbon',      name:'Three Sisters Skirt',      meta:'Ribbon · cotton',       year:'2025', tag:null,       ph:'plum' },
+    // { cat:'mocs',        name:'Hand-Beaded Moccasins',    meta:'Brain-tan hide',        year:'2024', tag:null,       ph:'dark' },
+    // { cat:'bead',        name:'Bear Paw Medallion',       meta:'Beaded · hide back',    year:'2025', tag:'New',      ph:'amaranth' },
   ];
   const gallery = document.getElementById('gallery');
   const filters = document.getElementById('filters');
@@ -407,7 +408,7 @@
       btn.disabled=false;btn.innerHTML='Send inquiry <span class="arr">\u2192</span>';
       let msg=form.querySelector('.form-error');
       if(!msg){msg=document.createElement('span');msg.className='form-error note';msg.style.color='var(--dark-amaranth)';form.querySelector('.actions').prepend(msg);}
-      msg.textContent='Something went wrong \u2014 please email hello@chenobiedesigns.com';
+      msg.textContent='Something went wrong \u2014 please email chenobie.designs@gmail.com';
     }
   });
   render();
