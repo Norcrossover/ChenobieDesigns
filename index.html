@@ -429,6 +429,12 @@
   // Append CDN transform params only to Sanity images; leave local /assets as-is.
   function imgUrl(src, params){ return src && /cdn\.sanity\.io/.test(src) ? src+'?'+params : src; }
 
+  // CMS fields are null when an editor leaves them blank, and are authored text --
+  // esc() renders null as empty (not the string "null") and keeps quotes/angle
+  // brackets in a title from breaking out of the markup they're dropped into.
+  const ESC_MAP = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  const esc = v => v==null ? '' : String(v).replace(/[&<>"']/g, c => ESC_MAP[c]);
+
   // Shown if Sanity is empty or unreachable — never an empty gallery.
   const FALLBACK_PIECES = [
     { cat:'bead-leather',name:'Beaded Bandolier Bag',    meta:'Beadwork · wool · leather',year:'2024',tag:'Featured', img:'assets/work-beaded-bag.jpg' },
@@ -452,14 +458,14 @@
   function render(){
     view = active==='all' ? PIECES : PIECES.filter(p=>p.cat===active);
     gallery.innerHTML = view.map((p,i)=>`
-      <article class="gcard" data-i="${i}" tabindex="0" role="button" aria-label="View ${p.name}">
+      <article class="gcard" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.name)}">
         <div class="media">
-          ${p.img ? `<img src="${imgUrl(p.img,'w=680&h=850&fit=crop&auto=format&q=75')}" alt="${p.name}" draggable="false" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${p.name}</span></div>`}
-          ${p.tag?`<span class="badge">${p.tag}</span>`:''}
+          ${p.img ? `<img src="${imgUrl(p.img,'w=680&h=850&fit=crop&auto=format&q=75')}" alt="${esc(p.name)}" draggable="false" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${esc(p.name)}</span></div>`}
+          ${p.tag?`<span class="badge">${esc(p.tag)}</span>`:''}
           <div class="scrim"><span class="view">${ICON_VIEW} View</span></div>
         </div>
-        <div class="caption"><span class="nm">${p.name}</span><span class="yr">${p.year}</span></div>
-        <div class="meta">${p.meta}</div>
+        <div class="caption"><span class="nm">${esc(p.name)}</span><span class="yr">${esc(p.year)}</span></div>
+        <div class="meta">${esc(p.meta)}</div>
       </article>
     `).join('');
     counter.textContent = `${view.length} ${view.length===1?'piece':'pieces'}`;
@@ -566,8 +572,12 @@
   });
   /* ---- Sanity: fetch gallery + page copy, fall back to hardcoded on any failure ---- */
   const setText=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null&&v!=='')el.textContent=v;};
-  const GROQ=`{"pieces":*[_type=="piece"]|order(orderRank){"cat":category,"name":title,meta,year,tag,"img":images[0].asset->url},`
-    +`"settings":*[_type=="siteSettings"][0]{heroHello,heroHeadingLead,heroHeadingEmphasis,heroLede,heroLocaleTags,"heroPortrait":heroPortrait.asset->url,`
+  // !(_id in path("drafts.**")) is required: an editor's unpublished changes exist as a
+  // second `drafts.*` document, so without it every in-progress edit shows up as a
+  // duplicate card (and this dataset is public, so drafts are world-readable).
+  // title is a tiebreaker so order is stable before "Reset Order" assigns ranks.
+  const GROQ=`{"pieces":*[_type=="piece" && !(_id in path("drafts.**"))]|order(orderRank,title){"cat":category,"name":title,meta,year,tag,"img":images[0].asset->url},`
+    +`"settings":*[_type=="siteSettings" && !(_id in path("drafts.**"))][0]{heroHello,heroHeadingLead,heroHeadingEmphasis,heroLede,heroLocaleTags,"heroPortrait":heroPortrait.asset->url,`
     +`opbEyebrow,opbBody,opbDateLabel,opbArticleUrl,"opbImage":opbImage.asset->url,`
     +`commissionEyebrow,commissionHeading,commissionHeadingEmphasis,commissionIntro,commissionSteps}}`;
 
@@ -576,13 +586,15 @@
     setText('heroHello',s.heroHello); setText('heroHeadLead',s.heroHeadingLead); setText('heroHeadEm',s.heroHeadingEmphasis);
     setText('heroLede',s.heroLede);
     if(Array.isArray(s.heroLocaleTags)&&s.heroLocaleTags.length)
-      document.getElementById('heroLocale').innerHTML=s.heroLocaleTags.map(t=>`<span>${t}</span>`).join('');
+      document.getElementById('heroLocale').innerHTML=s.heroLocaleTags.map(t=>`<span>${esc(t)}</span>`).join('');
     if(s.heroPortrait){
       const pt=document.getElementById('heroPortrait');
       pt.classList.remove('is-placeholder');
       const note=pt.querySelector('.ph-note'); if(note)note.remove();
       if(!pt.querySelector('img')){const im=document.createElement('img');pt.insertBefore(im,pt.firstChild);}
-      pt.querySelector('img').src=imgUrl(s.heroPortrait,'w=900&h=1125&fit=crop&auto=format&q=82');
+      const pimg=pt.querySelector('img');
+      pimg.alt='Chenoa Landry, Chenobie Designs';
+      pimg.src=imgUrl(s.heroPortrait,'w=900&h=1125&fit=crop&auto=format&q=82');
     }
     setText('opbEyebrow',s.opbEyebrow); setText('opbBody',s.opbBody); setText('opbDate',s.opbDateLabel);
     if(s.opbArticleUrl){const rl=document.getElementById('opbReadLink'),fr=document.getElementById('opbFrame');if(rl)rl.href=s.opbArticleUrl;if(fr)fr.href=s.opbArticleUrl;}
@@ -591,7 +603,7 @@
     setText('commissionIntro',s.commissionIntro);
     if(Array.isArray(s.commissionSteps)&&s.commissionSteps.length)
       document.getElementById('commissionSteps').innerHTML=s.commissionSteps.map((st,i)=>
-        `<li><span class="num">${String(i+1).padStart(2,'0')}</span><span class="t">${st.title||''}${st.detail?`<small>${st.detail}</small>`:''}</span></li>`).join('');
+        `<li><span class="num">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(st.title)}${st.detail?`<small>${esc(st.detail)}</small>`:''}</span></li>`).join('');
   }
 
   async function init(){

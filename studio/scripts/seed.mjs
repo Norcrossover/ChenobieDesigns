@@ -47,9 +47,10 @@ function titleCase(slug) {
 }
 
 // Group files by base slug: strip leading "work-" and a trailing "-<digits>".
+// numeric collation so shot -10 sorts after -9, not after -1 (images[0] is the cover).
 const files = readdirSync(assetsDir)
   .filter((f) => /^work-.*\.jpe?g$/i.test(f))
-  .sort()
+  .sort((a, b) => a.localeCompare(b, undefined, {numeric: true}))
 
 const groups = new Map()
 for (const file of files) {
@@ -79,13 +80,11 @@ const client = createClient({projectId, dataset, token, apiVersion: '2024-01-01'
 const existing = new Set(await client.fetch('*[_type=="piece"].title'))
 if (existing.size) console.log(`${existing.size} pieces already imported — those will be skipped.\n`)
 
-let rank = 10, created = 0, skipped = 0
+let created = 0, skipped = 0
 const badImages = []
 
 for (const [slug, imgs] of groups) {
   const title = titleCase(slug)
-  const orderRank = String(rank).padStart(7, '0') // stable initial order, reorderable in Studio
-  rank += 10 // always advance, so ranks stay alphabetical even across a resumed run
   if (existing.has(title)) { skipped++; continue }
 
   process.stdout.write(`Uploading ${title} (${imgs.length})… `)
@@ -105,12 +104,15 @@ for (const [slug, imgs] of groups) {
     }
   }
   if (!assets.length) { console.log('no usable photos — piece not created'); continue }
+  // Deliberately no orderRank: @sanity/orderable-document-list owns that field and
+  // uses LexoRank ("0|hzzzzz:"). Hand-written values don't sort against LexoRank, so
+  // the first drag-reorder throws pieces to unexpected positions. Run "Reset Order"
+  // from the Gallery pieces list menu once after importing to have the plugin fill it in.
   await client.create({
     _type: 'piece',
     title,
     category: guessCategory(slug), // null if unknown — set it in Studio
     images: assets,
-    orderRank,
   })
   created++
   console.log('done')
@@ -121,4 +123,5 @@ if (badImages.length) {
   console.log(`\n${badImages.length} image(s) failed (corrupt source file — re-export it, then add it in Studio):`)
   for (const b of badImages) console.log(`  ! ${b}`)
 }
-console.log('\nOpen the Studio to set categories, years, and badges.')
+console.log('\nNext: in the Studio, open "Gallery pieces" and choose "Reset Order" from the')
+console.log('top-right menu to generate ordering ranks, then set categories, years, and badges.')
