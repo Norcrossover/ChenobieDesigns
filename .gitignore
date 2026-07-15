@@ -1,0 +1,8 @@
+# unanchored: also catches nested copies (e.g. a stray `sanity init` scaffold)
+node_modules/
+dist/
+.sanity/
+.env
+.env.*
+*.log
+assets/iCloud Photos.zip

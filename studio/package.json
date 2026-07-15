@@ -1,0 +1,25 @@
+{
+  "name": "chenobie-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio for Chenobie Designs — Chenoa edits the gallery and page copy here.",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@sanity/orderable-document-list": "^2",
+    "@sanity/vision": "^6",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "sanity": "^6",
+    "styled-components": "^6.1"
+  },
+  "devDependencies": {
+    "@sanity/client": "^7"
+  }
+}

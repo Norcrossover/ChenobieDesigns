@@ -243,20 +243,20 @@
   <div class="container">
     <div class="grid">
       <div>
-        <p class="hello">Hi, I'm Chenobie</p>
-        <h1 class="display">Welcome to my <em>studio.</em></h1>
-        <p class="lede">I'm an Indigenous artist in Portland. I make embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins from my home studio, one piece at a time.</p>
+        <p class="hello" id="heroHello">Hi, I'm Chenobie</p>
+        <h1 class="display"><span id="heroHeadLead">Welcome to my</span> <em id="heroHeadEm">studio.</em></h1>
+        <p class="lede" id="heroLede">I'm an Indigenous artist in Portland. I make embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins from my home studio, one piece at a time.</p>
         <div class="actions">
           <a class="btn btn-linen" href="#work">Browse the work <span class="arr">→</span></a>
           <a class="btn btn-line-linen" href="#commission">Commission a piece</a>
         </div>
-        <div class="locale">
+        <div class="locale" id="heroLocale">
           <span>Portland, Oregon</span>
           <span>Puyallup &amp; Ojibwe</span>
           <span>Made to order</span>
         </div>
       </div>
-      <div class="portrait is-placeholder">
+      <div class="portrait is-placeholder" id="heroPortrait">
         <div class="ph-note">Portrait<em>coming soon</em></div>
         <div class="stamp"><span>Chenobie</span><span>Est. 2018</span></div>
       </div>
@@ -276,8 +276,8 @@
         <button class="filter active" data-cat="all">All</button>
         <button class="filter" data-cat="ribbon">Ribbon</button>
         <button class="filter" data-cat="bead">Jewelry</button>
-        <button class="filter" data-cat="leather">Leather</button>
-        <!-- <button class="filter" data-cat="mocs">Moccasins</button> -->
+        <button class="filter" data-cat="mocs">Moccasins</button>
+        <button class="filter" data-cat="bag">Bags</button>
       </div>
     </div>
     <div class="grail">
@@ -321,20 +321,20 @@
   <div class="container">
     <div class="label-row">
       <span>Featured in Oregon Public Broadcasting</span>
-      <span>March 30, 2024</span>
+      <span id="opbDate">March 30, 2024</span>
     </div>
     <div class="opb-grid">
       <div>
-        <span class="eyebrow linen">Community · Barbie's Village PDX</span>
+        <span class="eyebrow linen" id="opbEyebrow">Community · Barbie's Village PDX</span>
         <h3 style="margin-top:14px">A church gave <em>4,800 sq. ft.</em> back to Native families in Portland.</h3>
-        <p>Beyond the studio, I'm a contributor to Barbie's Village PDX, a Native-led project under the Future Generations Collaborative, and a certified Native doula. In 2024 OPB covered the moment Laurelhurst Presbyterian returned the property to the community, one of the few Land Back projects in the city.</p>
+        <p id="opbBody">Beyond the studio, I'm a contributor to Barbie's Village PDX, a Native-led project under the Future Generations Collaborative, and a certified Native doula. In 2024 OPB covered the moment Laurelhurst Presbyterian returned the property to the community, one of the few Land Back projects in the city.</p>
         <div class="actions">
-          <a class="btn btn-plum" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">Read the article <span class="arr">→</span></a>
+          <a class="btn btn-plum" id="opbReadLink" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">Read the article <span class="arr">→</span></a>
           <a class="btn btn-line-linen" href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener">Visit Barbie's Village</a>
         </div>
       </div>
-      <a class="opb-frame" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">
-        <img src="assets/chenobie-portrait.jpg" alt="Chenobie featured in the OPB article" />
+      <a class="opb-frame" id="opbFrame" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">
+        <img id="opbImg" src="assets/chenobie-portrait.jpg" alt="Chenobie featured in the OPB article" />
         <span class="pill">OPB · Land Back</span>
       </a>
     </div>
@@ -345,10 +345,10 @@
 <section class="commission" id="commission">
   <div class="container">
     <div class="lhs">
-      <span class="eyebrow">Custom orders</span>
-      <h2 class="display">Let's make <em>something.</em></h2>
-      <p>Tell me what you have in mind. The occasion, the timing, anything that inspires the piece. I read every note and reply within a week.</p>
-      <ol>
+      <span class="eyebrow" id="commissionEyebrow">Custom orders</span>
+      <h2 class="display"><span id="commissionHeadLead">Let's make</span> <em id="commissionHeadEm">something.</em></h2>
+      <p id="commissionIntro">Tell me what you have in mind. The occasion, the timing, anything that inspires the piece. I read every note and reply within a week.</p>
+      <ol id="commissionSteps">
         <li><span class="num">01</span><span class="t">Send a note<small>Share the occasion, sizes, colors, references.</small></span></li>
         <li><span class="num">02</span><span class="t">We design together<small>I sketch, you respond. A 30% deposit holds your spot.</small></span></li>
         <li><span class="num">03</span><span class="t">Three to eight weeks<small>I'll send photos as the piece comes together.</small></span></li>
@@ -422,24 +422,29 @@
 </footer>
 
 <script>
-  const PIECES = [
+  // --- Content comes from Sanity (edited at chenobie.sanity.studio, see studio/).
+  // Reads need the origin allowlisted in sanity.io/manage -> API -> CORS origins. ---
+  const SANITY = { projectId:'ccpy6k9q', dataset:'production', api:'v2024-01-01' };
+
+  // Append CDN transform params only to Sanity images; leave local /assets as-is.
+  function imgUrl(src, params){ return src && /cdn\.sanity\.io/.test(src) ? src+'?'+params : src; }
+
+  // Shown if Sanity is empty or unreachable — never an empty gallery.
+  const FALLBACK_PIECES = [
     { cat:'bead-leather',name:'Beaded Bandolier Bag',    meta:'Beadwork · wool · leather',year:'2024',tag:'Featured', img:'assets/work-beaded-bag.jpg' },
     { cat:'bead',        name:'Dentillium Shell Earrings',meta:'Dentillium · cut beads',year:'2023', tag:null,       img:'assets/work-dentillium.jpg' },
     { cat:'ribbon',      name:'Rose Ribbon Dress',        meta:'Ribbon apparel · appliqué',year:'2025',tag:null,     img:'assets/work-rose-dress.jpg' },
     { cat:'leather',     name:'Brass Studded Belt',       meta:'Hand-set brass studs',  year:'2024', tag:null,       img:'assets/work-studded-belt.jpg' },
     { cat:'bead',        name:'Beaded Hummingbird',       meta:'Cut-bead appliqué',     year:'2024', tag:null,       img:'assets/work-hummingbird.jpg' },
-    // Photo-less placeholders — re-enable (and restore the Moccasins filter) once real photos exist:
-    // { cat:'ribbon',      name:'Three Sisters Skirt',      meta:'Ribbon · cotton',       year:'2025', tag:null,       ph:'plum' },
-    // { cat:'mocs',        name:'Hand-Beaded Moccasins',    meta:'Brain-tan hide',        year:'2024', tag:null,       ph:'dark' },
-    // { cat:'bead',        name:'Bear Paw Medallion',       meta:'Beaded · hide back',    year:'2025', tag:'New',      ph:'amaranth' },
   ];
+  let PIECES = FALLBACK_PIECES;
   const gallery = document.getElementById('gallery');
   const filters = document.getElementById('filters');
   const counter = document.getElementById('counter');
   const progBar = document.getElementById('progBar');
   const prevB = document.getElementById('prevG');
   const nextB = document.getElementById('nextG');
-  const CAT_LABEL = {'bead':'Beadwork','bead-leather':'Beadwork · Leather','ribbon':'Ribbon apparel','leather':'Leatherwork','mocs':'Moccasins','embroidery':'Embroidery'};
+  const CAT_LABEL = {'bead':'Beadwork','bead-leather':'Beadwork · Leather','ribbon':'Ribbon apparel','leather':'Leatherwork','mocs':'Moccasins','bag':'Bags','embroidery':'Embroidery'};
   const ICON_VIEW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
   let active='all';
   let view=[];
@@ -449,7 +454,7 @@
     gallery.innerHTML = view.map((p,i)=>`
       <article class="gcard" data-i="${i}" tabindex="0" role="button" aria-label="View ${p.name}">
         <div class="media">
-          ${p.img ? `<img src="${p.img}" alt="${p.name}" draggable="false" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${p.name}</span></div>`}
+          ${p.img ? `<img src="${imgUrl(p.img,'w=680&h=850&fit=crop&auto=format&q=75')}" alt="${p.name}" draggable="false" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${p.name}</span></div>`}
           ${p.tag?`<span class="badge">${p.tag}</span>`:''}
           <div class="scrim"><span class="view">${ICON_VIEW} View</span></div>
         </div>
@@ -515,7 +520,7 @@
   let lbi=0;
   function showLB(){
     const p=view[lbi];
-    if(p.img){lbImg.src=p.img;lbImg.alt=p.name;lbImg.style.display='';}
+    if(p.img){lbImg.src=imgUrl(p.img,'w=1400&auto=format&q=82');lbImg.alt=p.name;lbImg.style.display='';}
     else{lbImg.removeAttribute('src');lbImg.style.display='none';}
     lbK.textContent=CAT_LABEL[p.cat]||p.cat;
     lbTitle.textContent=p.name;
@@ -559,7 +564,53 @@
       msg.textContent='Something went wrong \u2014 please email chenobie.designs@gmail.com';
     }
   });
-  render();
+  /* ---- Sanity: fetch gallery + page copy, fall back to hardcoded on any failure ---- */
+  const setText=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null&&v!=='')el.textContent=v;};
+  const GROQ=`{"pieces":*[_type=="piece"]|order(orderRank){"cat":category,"name":title,meta,year,tag,"img":images[0].asset->url},`
+    +`"settings":*[_type=="siteSettings"][0]{heroHello,heroHeadingLead,heroHeadingEmphasis,heroLede,heroLocaleTags,"heroPortrait":heroPortrait.asset->url,`
+    +`opbEyebrow,opbBody,opbDateLabel,opbArticleUrl,"opbImage":opbImage.asset->url,`
+    +`commissionEyebrow,commissionHeading,commissionHeadingEmphasis,commissionIntro,commissionSteps}}`;
+
+  function applySettings(s){
+    if(!s)return;
+    setText('heroHello',s.heroHello); setText('heroHeadLead',s.heroHeadingLead); setText('heroHeadEm',s.heroHeadingEmphasis);
+    setText('heroLede',s.heroLede);
+    if(Array.isArray(s.heroLocaleTags)&&s.heroLocaleTags.length)
+      document.getElementById('heroLocale').innerHTML=s.heroLocaleTags.map(t=>`<span>${t}</span>`).join('');
+    if(s.heroPortrait){
+      const pt=document.getElementById('heroPortrait');
+      pt.classList.remove('is-placeholder');
+      const note=pt.querySelector('.ph-note'); if(note)note.remove();
+      if(!pt.querySelector('img')){const im=document.createElement('img');pt.insertBefore(im,pt.firstChild);}
+      pt.querySelector('img').src=imgUrl(s.heroPortrait,'w=900&h=1125&fit=crop&auto=format&q=82');
+    }
+    setText('opbEyebrow',s.opbEyebrow); setText('opbBody',s.opbBody); setText('opbDate',s.opbDateLabel);
+    if(s.opbArticleUrl){const rl=document.getElementById('opbReadLink'),fr=document.getElementById('opbFrame');if(rl)rl.href=s.opbArticleUrl;if(fr)fr.href=s.opbArticleUrl;}
+    if(s.opbImage)document.getElementById('opbImg').src=imgUrl(s.opbImage,'w=900&h=1125&fit=crop&auto=format&q=82');
+    setText('commissionEyebrow',s.commissionEyebrow); setText('commissionHeadLead',s.commissionHeading); setText('commissionHeadEm',s.commissionHeadingEmphasis);
+    setText('commissionIntro',s.commissionIntro);
+    if(Array.isArray(s.commissionSteps)&&s.commissionSteps.length)
+      document.getElementById('commissionSteps').innerHTML=s.commissionSteps.map((st,i)=>
+        `<li><span class="num">${String(i+1).padStart(2,'0')}</span><span class="t">${st.title||''}${st.detail?`<small>${st.detail}</small>`:''}</span></li>`).join('');
+  }
+
+  async function init(){
+    if(SANITY.projectId&&SANITY.projectId!=='REPLACE_ME'){
+      try{
+        const url=`https://${SANITY.projectId}.apicdn.sanity.io/${SANITY.api}/data/query/${SANITY.dataset}?query=${encodeURIComponent(GROQ)}`;
+        const r=await fetch(url);
+        if(r.ok){
+          const {result}=await r.json();
+          if(result){
+            if(result.pieces&&result.pieces.length)PIECES=result.pieces;
+            applySettings(result.settings);
+          }
+        }else console.warn('Sanity fetch failed:',r.status);
+      }catch(e){console.warn('Sanity unreachable — using fallback content.',e);}
+    }
+    render();
+  }
+  init();
 </script>
 </body>
 </html>
