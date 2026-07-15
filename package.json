@@ -1,0 +1,13 @@
+{
+  "name": "chenobiedesigns-site",
+  "private": true,
+  "description": "Tests for the static site. The site itself has no build step -- this is dev-only tooling and is not deployed.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1"
+  }
+}

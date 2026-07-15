@@ -3,8 +3,10 @@
 Single-page static marketing site for Chenobie Designs (Chenoa Landry — Indigenous artist, handmade goods, Portland OR). Live at https://chenobiedesigns.com via GitHub Pages.
 
 ## Architecture
-- **No build step, no framework.** `index.html` is the entire site — inline CSS/JS. Deploy = push to `main` (Pages serves from main/root). Don't introduce a framework, bundler, or CI unless the site grows beyond one page.
-- `assets/` — all images, referenced by relative path from `index.html`.
+- **No build step, no framework.** `index.html` is the entire site — inline CSS/JS. Deploy = push to `main` (Pages serves from main/root). Don't introduce a framework, bundler, or CI unless the site grows beyond one page. (Playwright + the Studio have their own `node_modules`, but they are dev/authoring tooling — nothing compiles the site.)
+- **Content lives in Sanity**, not in this repo. `index.html` fetches gallery pieces + page copy from the Sanity CDN on load. GitHub Pages is still the only host; Sanity is only a content backend. Project `ccpy6k9q`, dataset `production` (public read).
+- `studio/` — standalone Sanity Studio, deployed to chenobie.sanity.studio where Chenoa edits. **Pages ignores it** (only root is served). See `studio/README.md`.
+- `assets/` — images for the *fallback* pieces + the OPB portrait only. New gallery photos go in Sanity, not here.
 - Design spec of record (tokens, colors, typography, per-section layout specs): `local notes (outside this repo)` (kept out of this public repo). Read it before changing any visual styling; colors/spacing/copy are client-approved and pixel-final.
 - `CNAME` — custom domain for Pages. Don't delete or rename.
 
@@ -12,10 +14,16 @@ Single-page static marketing site for Chenobie Designs (Chenoa Landry — Indige
 - Design tokens: `:root` CSS variables at the top of the `<style>` block.
 - GA4: gtag snippet in `<head>` — measurement ID appears **twice** (script src + `gtag('config',...)`). Placeholder is `G-XXXXXXXXXX` until the property exists.
 - Commission form: `<form id="cf">` — `action` points at Formspree (`FORM_ID` placeholder until account exists). Submit handler is at the bottom `<script>`: fetch POST, chips appended as `interests`, fires GA4 `generate_lead` on success.
-- Gallery data: hardcoded array in the bottom `<script>` (name/year/meta/cat/img per piece). Three items have no photo and render as color swatches — swap in real photos or drop them.
+- Gallery data: fetched from Sanity in the bottom `<script>` — `SANITY` config, the `GROQ` query, `applySettings()`, `init()`. `FALLBACK_PIECES` (the old hardcoded array, 5 pieces in `assets/`) renders only if Sanity is empty/unreachable, so the page is never blank.
+- `esc()` — use it for **every** CMS value interpolated into markup. CMS fields are null when blank (raw interpolation prints the text "null") and are remote text, not literals.
 
-## Updating images
-Replace files in `assets/` **keeping the same filenames** — no HTML edits needed. Recompress to ~200–400KB, max ~1600px on the long edge, before committing.
+## Working with Sanity content
+- Queries **must** filter drafts: `!(_id in path("drafts.**"))`. Without it an editor's unpublished edit renders as a duplicate card, and this dataset is public so drafts are world-readable.
+- Don't write `orderRank` by hand — `@sanity/orderable-document-list` owns it (LexoRank). Use "Reset Order" in the Studio list menu.
+- Images: Chenoa uploads via the Studio. Sizing/compression is done with CDN URL params (`?w=680&h=850&fit=crop&auto=format&q=75`), not by recompressing files. Don't add `@sanity/image-url` just for that.
+- Adding a field: schema in `studio/schemaTypes/` → add to the `GROQ` projection → wire it in `index.html` → `npx sanity deploy` (only needed for schema changes; content edits go live on Publish).
 
 ## Verifying changes
-`python -m http.server` from the repo root, then check: gallery filter pills, prev/next arrows, form submit (needs real Formspree ID to actually send), and a ~375px-wide viewport.
+`npm test` (Playwright, `tests/site.spec.ts`) — drives the real page against a stubbed Sanity API: rendering, filters, lightbox, escaping, null handling, the drafts guard, and every fallback path. Runs at 375px and desktop. **Add a test with any behavior change**, and confirm it fails against the un-fixed code — a green suite that never goes red is what let three bugs ship.
+Tests can't see the Studio side. Before shipping a content-model change, also open the Studio, edit something *without publishing*, and reload the page.
+Not covered by tests: form submit (needs a real Formspree ID).
