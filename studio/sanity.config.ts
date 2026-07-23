@@ -22,7 +22,12 @@ export default defineConfig({
               .title('Site content')
               .id('siteSettings')
               .child(
-                S.document().schemaType('siteSettings').documentId('siteSettings'),
+                // .title() sets the pane's own header text. Without it the header
+                // falls back to the document's preview title and shows "Untitled".
+                S.document()
+                  .schemaType('siteSettings')
+                  .documentId('siteSettings')
+                  .title('Site content'),
               ),
             S.divider(),
             // Drag-to-reorder gallery — this is the ordering Chenoa controls.
