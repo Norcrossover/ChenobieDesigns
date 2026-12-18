@@ -11,6 +11,7 @@
 <meta property="og:description" content="Handmade embroidery, ribbon apparel, beaded jewelry, leather belts, and moccasins by Chenobie, an Indigenous artist in Portland, Oregon." />
 <meta property="og:image" content="https://chenobiedesigns.com/assets/chenobie-portrait.jpg" />
 <meta property="og:url" content="https://chenobiedesigns.com/" />
+<!-- No meta Content-Security-Policy: the page's own script and style are inline, and a locked policy would risk GA4's regional collectors, Google Fonts, Sanity, or Formspree. Outbound URLs are checked in the script below. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRJEVPNY5Y"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -33,6 +34,11 @@
   body{background:var(--linen);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip:focus{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:200;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;background:var(--ink);color:var(--linen);border-radius:999px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;outline:2px solid var(--fuchsia-plum);outline-offset:3px}
+  @media (max-width:820px){.skip:focus{top:62px}}
+  /* Programmatic targets after "skip" and the lightbox commission link. The control that sent focus here already shows its own ring. */
+  #main:focus,#commission:focus{outline:none}
   ::selection{background:var(--fuchsia-plum);color:var(--linen)}
 
   .container{max-width:1280px;margin:0 auto;padding:0 44px}
@@ -147,6 +153,7 @@
   .lb .cap .cta:hover{color:#f4b6cd;border-color:#f4b6cd}
   .lb .close{position:absolute;top:-2px;right:-2px;z-index:4;width:44px;height:44px;border-radius:50%;background:rgba(255,245,235,.14);color:var(--linen);display:flex;align-items:center;justify-content:center;transition:background .2s ease}
   .lb .close:hover{background:rgba(255,245,235,.3)}
+  .lb .close:focus-visible,.lb .nav:focus-visible,.lb .cap .cta:focus-visible{outline:2px solid #f4b6cd;outline-offset:3px}
   .lb .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:4;width:52px;height:52px;border-radius:50%;background:rgba(255,245,235,.12);color:var(--linen);display:flex;align-items:center;justify-content:center;transition:background .2s ease}
   .lb .nav:hover{background:rgba(255,245,235,.28)}
   .lb .nav.prev{left:20px}.lb .nav.next{right:20px}
@@ -194,18 +201,24 @@
   .commission ol .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fuchsia-plum)}
   .commission ol .t{font-family:var(--serif);font-size:18px;line-height:1.35}
   .commission ol .t small{display:block;font-family:var(--sans);font-size:14px;color:var(--ink-soft);font-style:normal;margin-top:3px;line-height:1.6}
-  form.col{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--linen);padding:40px;border-radius:2px}
+  form.col{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--linen);padding:40px;border-radius:2px}
   form.col .field{display:flex;flex-direction:column;gap:8px}
   form.col .field.full{grid-column:1/-1}
-  form.col label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  form.col fieldset.field{border:0;padding:0;margin:0;min-width:0;min-inline-size:0}
+  form.col label,form.col legend{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);padding:0}
+  form.col legend{margin:0}
   form.col input,form.col select,form.col textarea{padding:14px 16px;border:1px solid var(--line);background:#fff;font-family:var(--sans);font-size:15px;color:var(--ink);border-radius:2px;transition:border-color .2s ease}
   form.col textarea{min-height:120px;resize:vertical}
-  form.col input:focus,form.col select:focus,form.col textarea:focus{outline:none;border-color:var(--fuchsia-plum)}
+  form.col input:focus,form.col select:focus,form.col textarea:focus{border-color:var(--fuchsia-plum)}
+  form.col input:focus-visible,form.col select:focus-visible,form.col textarea:focus-visible{outline:2px solid var(--fuchsia-plum);outline-offset:3px;border-color:var(--fuchsia-plum)}
+  form.col .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   form.col .chips{display:flex;gap:8px;flex-wrap:wrap}
-  form.col .chip{padding:9px 14px;border-radius:999px;border:1px solid rgba(31,20,16,.2);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;transition:all .2s ease;user-select:none}
+  form.col .chip{appearance:none;-webkit-appearance:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(31,20,16,.2);font-family:var(--mono);font-size:10px;font-weight:400;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;transition:all .2s ease;user-select:none}
   form.col .chip.on{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  form.col .chip:focus-visible{outline:2px solid var(--fuchsia-plum);outline-offset:3px}
   form.col .actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
   form.col .note{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .form-thanks{grid-column:1/-1;padding:44px 16px;text-align:center;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--deep-teal)}
   @media (max-width:900px){.commission{padding:72px 0}.commission .container{grid-template-columns:1fr;gap:36px}form.col{grid-template-columns:1fr;padding:26px}}
 
   /* ---- Footer ---- */
@@ -223,6 +236,7 @@
 </style>
 </head>
 <body data-screen-label="D2 · Maker">
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- nav -->
 <nav class="top">
@@ -231,12 +245,13 @@
     <div class="links">
       <a class="lnk" href="#work">Work</a>
       <a class="lnk" href="#opb">Community</a>
-      <a class="lnk" href="https://instagram.com/_chenobie_" target="_blank" rel="noopener">@_chenobie_</a>
+      <a class="lnk" href="https://instagram.com/_chenobie_" target="_blank" rel="noopener noreferrer">@_chenobie_</a>
       <a class="lnk cta" href="#commission">Inquire →</a>
     </div>
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <!-- HERO · asymmetric -->
 <!-- ponytail: the copy below is the fallback, not the source of truth. Once "Site
      content" is published in Sanity it overrides every id'd element here (see
@@ -296,7 +311,75 @@
   </div>
 </section>
 
-<!-- Lightbox -->
+<!-- OPB -->
+<section class="opb" id="opb">
+  <div class="container">
+    <div class="label-row">
+      <span>Featured in Oregon Public Broadcasting</span>
+      <span id="opbDate">March 30, 2024</span>
+    </div>
+    <div class="opb-grid">
+      <div>
+        <span class="eyebrow linen" id="opbEyebrow">Community · Barbie's Village PDX</span>
+        <h3 style="margin-top:14px">A church gave <em>4,800 sq. ft.</em> back to Native families in Portland.</h3>
+        <p id="opbBody">Beyond the studio, I'm a contributor to Barbie's Village PDX, a Native-led project under the Future Generations Collaborative, and a certified Native doula. In 2024 OPB covered the moment Laurelhurst Presbyterian returned the property to the community, one of the few Land Back projects in the city.</p>
+        <div class="actions">
+          <a class="btn btn-plum" id="opbReadLink" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener noreferrer">Read the article <span class="arr">→</span></a>
+          <a class="btn btn-line-linen" href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener noreferrer">Visit Barbie's Village</a>
+        </div>
+      </div>
+      <a class="opb-frame" id="opbFrame" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener noreferrer">
+        <img id="opbImg" src="assets/chenobie-portrait.jpg" alt="Chenobie featured in the OPB article" />
+        <span class="pill">OPB · Land Back</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION -->
+<section class="commission" id="commission" tabindex="-1">
+  <div class="container">
+    <div class="lhs">
+      <span class="eyebrow" id="commissionEyebrow">Custom orders</span>
+      <h2 class="display"><span id="commissionHeadLead">Let's make</span> <em id="commissionHeadEm">something.</em></h2>
+      <p id="commissionIntro">Tell me what you have in mind. The occasion, the timing, anything that inspires the piece. I read every note and reply within a week.</p>
+      <ol id="commissionSteps">
+        <li><span class="num">01</span><span class="t">Send a note<small>Share the occasion, sizes, colors, references.</small></span></li>
+        <li><span class="num">02</span><span class="t">We design together<small>I sketch, you respond. A 30% deposit holds your spot.</small></span></li>
+        <li><span class="num">03</span><span class="t">Three to eight weeks<small>I'll send photos as the piece comes together.</small></span></li>
+      </ol>
+    </div>
+    <form class="col" id="cf" action="https://formspree.io/f/mvzeblzk" method="POST">
+      <div class="hp" aria-hidden="true"><input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+      <div class="field"><label for="cf-name">Your name</label><input id="cf-name" type="text" name="name" autocomplete="name" maxlength="120" placeholder="First and last" required /></div>
+      <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@email.com" required /></div>
+      <fieldset class="field full">
+        <legend>What are you dreaming about?</legend>
+        <div class="chips" id="cfChips">
+          <button type="button" class="chip" data-v="embroidery" aria-pressed="false">Embroidery</button>
+          <button type="button" class="chip" data-v="ribbon" aria-pressed="false">Ribbon apparel</button>
+          <button type="button" class="chip" data-v="jewelry" aria-pressed="false">Beaded jewelry</button>
+          <button type="button" class="chip" data-v="leather" aria-pressed="false">Studded leather</button>
+          <button type="button" class="chip" data-v="moccasins" aria-pressed="false">Moccasins</button>
+          <button type="button" class="chip" data-v="other" aria-pressed="false">Something else</button>
+        </div>
+      </fieldset>
+      <div class="field"><label for="cf-occasion">Occasion</label>
+        <select id="cf-occasion" name="occasion"><option>Pick one</option><option>Graduation</option><option>Wedding</option><option>Ceremony</option><option>Powwow / regalia</option><option>Gift</option><option>For myself</option></select>
+      </div>
+      <div class="field"><label for="cf-budget">Budget</label>
+        <select id="cf-budget" name="budget"><option>Open / not sure</option><option>Under $200</option><option>$200 to $500</option><option>$500 to $1,000</option><option>$1,000+</option></select>
+      </div>
+      <div class="field full"><label for="cf-message">Tell me more</label><textarea id="cf-message" name="message" maxlength="4000" placeholder="Sizes, colors, references, family stories you'd like woven in."></textarea></div>
+      <div class="actions">
+        <span class="note">Response · 3 to 5 days</span>
+        <button class="btn btn-ink" type="submit">Send inquiry <span class="arr">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
 <div class="lb" id="lb" tabindex="-1" role="dialog" aria-modal="true" aria-label="Piece detail">
   <span class="count" id="lbCount"></span>
   <button class="close" id="lbClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -318,72 +401,6 @@
   </div>
 </div>
 
-<!-- OPB -->
-<section class="opb" id="opb">
-  <div class="container">
-    <div class="label-row">
-      <span>Featured in Oregon Public Broadcasting</span>
-      <span id="opbDate">March 30, 2024</span>
-    </div>
-    <div class="opb-grid">
-      <div>
-        <span class="eyebrow linen" id="opbEyebrow">Community · Barbie's Village PDX</span>
-        <h3 style="margin-top:14px">A church gave <em>4,800 sq. ft.</em> back to Native families in Portland.</h3>
-        <p id="opbBody">Beyond the studio, I'm a contributor to Barbie's Village PDX, a Native-led project under the Future Generations Collaborative, and a certified Native doula. In 2024 OPB covered the moment Laurelhurst Presbyterian returned the property to the community, one of the few Land Back projects in the city.</p>
-        <div class="actions">
-          <a class="btn btn-plum" id="opbReadLink" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">Read the article <span class="arr">→</span></a>
-          <a class="btn btn-line-linen" href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener">Visit Barbie's Village</a>
-        </div>
-      </div>
-      <a class="opb-frame" id="opbFrame" href="https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/" target="_blank" rel="noopener">
-        <img id="opbImg" src="assets/chenobie-portrait.jpg" alt="Chenobie featured in the OPB article" />
-        <span class="pill">OPB · Land Back</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- COMMISSION -->
-<section class="commission" id="commission">
-  <div class="container">
-    <div class="lhs">
-      <span class="eyebrow" id="commissionEyebrow">Custom orders</span>
-      <h2 class="display"><span id="commissionHeadLead">Let's make</span> <em id="commissionHeadEm">something.</em></h2>
-      <p id="commissionIntro">Tell me what you have in mind. The occasion, the timing, anything that inspires the piece. I read every note and reply within a week.</p>
-      <ol id="commissionSteps">
-        <li><span class="num">01</span><span class="t">Send a note<small>Share the occasion, sizes, colors, references.</small></span></li>
-        <li><span class="num">02</span><span class="t">We design together<small>I sketch, you respond. A 30% deposit holds your spot.</small></span></li>
-        <li><span class="num">03</span><span class="t">Three to eight weeks<small>I'll send photos as the piece comes together.</small></span></li>
-      </ol>
-    </div>
-    <form class="col" id="cf" action="https://formspree.io/f/mvzeblzk" method="POST">
-      <div class="field"><label>Your name</label><input type="text" name="name" placeholder="First and last" required /></div>
-      <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@email.com" required /></div>
-      <div class="field full"><label>What are you dreaming about?</label>
-        <div class="chips" id="cfChips">
-          <span class="chip" data-v="embroidery">Embroidery</span>
-          <span class="chip" data-v="ribbon">Ribbon apparel</span>
-          <span class="chip" data-v="jewelry">Beaded jewelry</span>
-          <span class="chip" data-v="leather">Studded leather</span>
-          <span class="chip" data-v="moccasins">Moccasins</span>
-          <span class="chip" data-v="other">Something else</span>
-        </div>
-      </div>
-      <div class="field"><label>Occasion</label>
-        <select name="occasion"><option>Pick one</option><option>Graduation</option><option>Wedding</option><option>Ceremony</option><option>Powwow / regalia</option><option>Gift</option><option>For myself</option></select>
-      </div>
-      <div class="field"><label>Budget</label>
-        <select name="budget"><option>Open / not sure</option><option>Under $200</option><option>$200 to $500</option><option>$500 to $1,000</option><option>$1,000+</option></select>
-      </div>
-      <div class="field full"><label>Tell me more</label><textarea name="message" placeholder="Sizes, colors, references, family stories you'd like woven in."></textarea></div>
-      <div class="actions">
-        <span class="note">Response · 3 to 5 days</span>
-        <button class="btn btn-ink" type="submit">Send inquiry <span class="arr">→</span></button>
-      </div>
-    </form>
-  </div>
-</section>
-
 <!-- FOOTER -->
 <footer>
   <div class="container">
@@ -403,7 +420,7 @@
       <div>
         <h4>Community</h4>
         <ul>
-          <li><a href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener">Barbie's Village PDX</a></li>
+          <li><a href="https://fgcpdx.org/barbies-village/" target="_blank" rel="noopener noreferrer">Barbie's Village PDX</a></li>
           <li><a href="#opb">Native doula work</a></li>
         </ul>
       </div>
@@ -411,7 +428,7 @@
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:chenobie.designs@gmail.com">chenobie.designs@gmail.com</a></li>
-          <li><a href="https://instagram.com/_chenobie_" target="_blank" rel="noopener">Instagram · @_chenobie_</a></li>
+          <li><a href="https://instagram.com/_chenobie_" target="_blank" rel="noopener noreferrer">Instagram · @_chenobie_</a></li>
         </ul>
       </div>
     </div>
@@ -427,14 +444,42 @@
   // Reads need the origin allowlisted in sanity.io/manage -> API -> CORS origins. ---
   const SANITY = { projectId:'ccpy6k9q', dataset:'production', api:'v2024-01-01' };
 
-  // Append CDN transform params only to Sanity images; leave local /assets as-is.
-  function imgUrl(src, params){ return src && /cdn\.sanity\.io/.test(src) ? src+'?'+params : src; }
-
-  // CMS fields are null when an editor leaves them blank, and are authored text --
-  // esc() renders null as empty (not the string "null") and keeps quotes/angle
-  // brackets in a title from breaking out of the markup they're dropped into.
-  const ESC_MAP = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
-  const esc = v => v==null ? '' : String(v).replace(/[&<>"']/g, c => ESC_MAP[c]);
+  // CMS values are null when an editor leaves them blank. text() keeps that from
+  // rendering as the word "null". Markup is built with DOM APIs, not HTML strings.
+  function text(v){ return v==null ? '' : String(v); }
+  function altText(p){
+    const custom = p && p.alt!=null ? String(p.alt).trim() : '';
+    if(custom) return custom;
+    return p && p.name!=null ? String(p.name) : '';
+  }
+  // Only http(s) links and Sanity/local images are written into the page.
+  function safeHttpUrl(value){
+    if(value==null || String(value).trim()==='') return '';
+    try{
+      const url = new URL(String(value).trim(), window.location.origin);
+      if(url.protocol==='http:' || url.protocol==='https:') return url.href;
+    }catch(err){}
+    return '';
+  }
+  function safeImgSrc(value){
+    if(value==null || String(value).trim()==='') return '';
+    const raw = String(value).trim();
+    // Quotes, spaces, and brackets are how a URL breaks out of markup. Reject
+    // them before the URL parser percent-encodes them into a "valid" src.
+    if(/[\u0000-\u001f\u007f\s"'<>\\`]/.test(raw)) return '';
+    if(/^assets\/[A-Za-z0-9._-]+$/.test(raw)) return raw;
+    try{
+      const url = new URL(raw);
+      if(url.protocol==='https:' && url.hostname==='cdn.sanity.io' && url.href.startsWith('https://cdn.sanity.io/')) return url.href;
+    }catch(err){}
+    return '';
+  }
+  function imgUrl(src, params){
+    const safe = safeImgSrc(src);
+    if(!safe) return '';
+    if(safe.indexOf('cdn.sanity.io')!==-1) return safe+(safe.indexOf('?')===-1?'?':'&')+params;
+    return safe;
+  }
 
   // Shown if Sanity is empty or unreachable — never an empty gallery.
   const FALLBACK_PIECES = [
@@ -452,23 +497,80 @@
   const prevB = document.getElementById('prevG');
   const nextB = document.getElementById('nextG');
   const CAT_LABEL = {'bead':'Beadwork','bead-leather':'Beadwork · Leather','ribbon':'Ribbon apparel','leather':'Leatherwork','mocs':'Moccasins','bag':'Bags','embroidery':'Embroidery'};
-  const ICON_VIEW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
+  const PH_CLASS = {dark:1, plum:1, amaranth:1};
   let active='all';
   let view=[];
 
+  function viewIcon(){
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width','12'); svg.setAttribute('height','12'); svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','1.8');
+    svg.setAttribute('aria-hidden','true');
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx','11'); circle.setAttribute('cy','11'); circle.setAttribute('r','7');
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d','M21 21l-4.35-4.35');
+    svg.append(circle, path);
+    return svg;
+  }
   function render(){
     view = active==='all' ? PIECES : PIECES.filter(p=>p.cat===active);
-    gallery.innerHTML = view.map((p,i)=>`
-      <article class="gcard" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.name)}">
-        <div class="media">
-          ${p.img ? `<img src="${imgUrl(p.img,'w=680&h=850&fit=crop&auto=format&q=75')}" alt="${esc(p.name)}" draggable="false" />` : `<div class="ph ${p.ph||''}"><span class="ph-label">${esc(p.name)}</span></div>`}
-          ${p.tag?`<span class="badge">${esc(p.tag)}</span>`:''}
-          <div class="scrim"><span class="view">${ICON_VIEW} View</span></div>
-        </div>
-        <div class="caption"><span class="nm">${esc(p.name)}</span><span class="yr">${esc(p.year)}</span></div>
-        <div class="meta">${esc(p.meta)}</div>
-      </article>
-    `).join('');
+    gallery.replaceChildren();
+    view.forEach((p,i)=>{
+      const card = document.createElement('article');
+      card.className = 'gcard';
+      card.dataset.i = String(i);
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label','View '+text(p.name));
+
+      const media = document.createElement('div');
+      media.className = 'media';
+      const src = imgUrl(p.img,'w=680&h=850&fit=crop&auto=format&q=75');
+      if(src){
+        const img = document.createElement('img');
+        img.setAttribute('src', src);
+        img.alt = altText(p);
+        img.setAttribute('draggable','false');
+        media.appendChild(img);
+      }else{
+        const ph = document.createElement('div');
+        ph.className = PH_CLASS[p.ph] ? 'ph '+p.ph : 'ph';
+        const label = document.createElement('span');
+        label.className = 'ph-label';
+        label.textContent = text(p.name);
+        ph.appendChild(label);
+        media.appendChild(ph);
+      }
+      if(p.tag){
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = text(p.tag);
+        media.appendChild(badge);
+      }
+      const scrim = document.createElement('div');
+      scrim.className = 'scrim';
+      const viewLabel = document.createElement('span');
+      viewLabel.className = 'view';
+      viewLabel.append(viewIcon(), document.createTextNode(' View'));
+      scrim.appendChild(viewLabel);
+      media.appendChild(scrim);
+
+      const caption = document.createElement('div');
+      caption.className = 'caption';
+      const nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = text(p.name);
+      const yr = document.createElement('span');
+      yr.className = 'yr';
+      yr.textContent = text(p.year);
+      caption.append(nm, yr);
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = text(p.meta);
+      card.append(media, caption, meta);
+      gallery.appendChild(card);
+    });
     counter.textContent = `${view.length} ${view.length===1?'piece':'pieces'}`;
     gallery.scrollLeft = 0;
     updateControls();
@@ -513,46 +615,104 @@
   gallery.addEventListener('click',e=>{
     if(dMoved>6){dMoved=0;return;}
     const card=e.target.closest('.gcard');
-    if(card)openLB(+card.dataset.i);
+    if(card)openLB(+card.dataset.i, card);
   });
   gallery.addEventListener('keydown',e=>{
     const card=e.target.closest('.gcard');if(!card)return;
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(+card.dataset.i);}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(+card.dataset.i, card);}
   });
 
   /* lightbox */
   const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg');
   const lbK=document.getElementById('lbK'), lbTitle=document.getElementById('lbTitle');
   const lbMeta=document.getElementById('lbMeta'), lbYr=document.getElementById('lbYr'), lbCount=document.getElementById('lbCount');
-  let lbi=0;
+  const lbClose=document.getElementById('lbClose');
+  let lbi=0, lbReturn=null;
+  function lbFocusables(){
+    return [...lb.querySelectorAll('button, a[href]')].filter(el=>!el.disabled);
+  }
+  function setBackgroundInert(on){
+    document.querySelectorAll('.skip, nav.top, main, footer').forEach(el=>{ el.inert = on; });
+  }
   function showLB(){
     const p=view[lbi];
-    if(p.img){lbImg.src=imgUrl(p.img,'w=1400&auto=format&q=82');lbImg.alt=p.name;lbImg.style.display='';}
-    else{lbImg.removeAttribute('src');lbImg.style.display='none';}
-    lbK.textContent=CAT_LABEL[p.cat]||p.cat;
-    lbTitle.textContent=p.name;
-    lbMeta.textContent=p.meta;
-    lbYr.textContent=p.year;
+    if(!p)return;
+    const src=p.img ? imgUrl(p.img,'w=1400&auto=format&q=82') : '';
+    if(src){lbImg.setAttribute('src', src); lbImg.alt=altText(p); lbImg.style.display='';}
+    else{lbImg.removeAttribute('src'); lbImg.alt=''; lbImg.style.display='none';}
+    lbK.textContent=text(CAT_LABEL[p.cat]||p.cat);
+    lbTitle.textContent=text(p.name);
+    lbMeta.textContent=text(p.meta);
+    lbYr.textContent=text(p.year);
     lbCount.textContent=String(lbi+1).padStart(2,'0')+' / '+String(view.length).padStart(2,'0');
   }
-  function openLB(i){lbi=i;showLB();lb.classList.add('open');document.body.style.overflow='hidden';lb.focus();}
-  function closeLB(){lb.classList.remove('open');document.body.style.overflow='';}
+  function openLB(i, trigger){
+    const card = trigger && trigger.classList && trigger.classList.contains('gcard')
+      ? trigger
+      : gallery.querySelector('.gcard[data-i="'+i+'"]');
+    lbReturn = card || null;
+    lbi=i; showLB();
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+    setBackgroundInert(true);
+    // visibility is transitioned, so it is still hidden on this turn and a
+    // synchronous focus() is ignored. Waiting a frame also lets the Enter/Space
+    // key that opened the dialog finish before it can activate the close button.
+    const focusDialog = (tries) => {
+      if(!lb.classList.contains('open')) return;
+      lbClose.focus();
+      if(document.activeElement!==lbClose && tries<8) requestAnimationFrame(()=>focusDialog(tries+1));
+    };
+    requestAnimationFrame(()=>focusDialog(0));
+  }
+  function closeLB(opts){
+    if(!lb.classList.contains('open'))return;
+    const returnTo=lbReturn;
+    lbReturn=null;
+    setBackgroundInert(false);
+    const restore=!opts || opts.restore!==false;
+    if(restore && returnTo && typeof returnTo.focus==='function') returnTo.focus();
+    else if(lb.contains(document.activeElement)) document.activeElement.blur();
+    lb.classList.remove('open');
+    document.body.style.overflow='';
+  }
   function moveLB(d){lbi=(lbi+d+view.length)%view.length;showLB();}
-  document.getElementById('lbClose').onclick=closeLB;
-  document.getElementById('lbPrev').onclick=()=>moveLB(-1);
-  document.getElementById('lbNext').onclick=()=>moveLB(1);
-  document.getElementById('lbCta').onclick=closeLB;
+  lbClose.addEventListener('click',()=>closeLB());
+  document.getElementById('lbPrev').addEventListener('click',()=>moveLB(-1));
+  document.getElementById('lbNext').addEventListener('click',()=>moveLB(1));
+  document.getElementById('lbCta').addEventListener('click',()=>{
+    closeLB({restore:false});
+    const dest=document.getElementById('commission');
+    if(dest) dest.focus();
+  });
   lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
   document.addEventListener('keydown',e=>{
     if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')closeLB();
-    else if(e.key==='ArrowLeft')moveLB(-1);
-    else if(e.key==='ArrowRight')moveLB(1);
+    if(e.key==='Escape'){e.preventDefault();closeLB();return;}
+    if(e.key==='ArrowLeft'){e.preventDefault();moveLB(-1);return;}
+    if(e.key==='ArrowRight'){e.preventDefault();moveLB(1);return;}
+    if(e.key!=='Tab')return;
+    const items=lbFocusables();
+    if(!items.length){e.preventDefault();return;}
+    const first=items[0], last=items[items.length-1], active=document.activeElement;
+    const outside=active===lb || !lb.contains(active);
+    if(e.shiftKey && (active===first || outside)){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && (active===last || outside)){e.preventDefault();first.focus();}
   });
 
   document.getElementById('cfChips').addEventListener('click',e=>{
-    const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('on');
+    const c=e.target.closest('.chip');if(!c)return;
+    const on=c.classList.toggle('on');
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  function setSubmitReady(btn){
+    btn.disabled=false;
+    btn.replaceChildren(document.createTextNode('Send inquiry '));
+    const arr=document.createElement('span');
+    arr.className='arr';
+    arr.textContent='\u2192';
+    btn.appendChild(arr);
+  }
   document.getElementById('cf').addEventListener('submit',async e=>{
     e.preventDefault();
     const form=e.target, btn=form.querySelector('button[type=submit]');
@@ -563,11 +723,21 @@
       const res=await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
       if(!res.ok)throw new Error(res.status);
       if(typeof gtag==='function')gtag('event','generate_lead');
-      form.innerHTML='<div style="grid-column:1/-1;padding:44px 16px;text-align:center;font-family:Playfair Display,serif;font-style:italic;font-size:26px;color:var(--deep-teal)">Thank you. I\u2019ll be in touch within the week.</div>';
+      const thanks=document.createElement('div');
+      thanks.className='form-thanks';
+      thanks.setAttribute('role','status');
+      thanks.textContent='Thank you. I\u2019ll be in touch within the week.';
+      form.replaceChildren(thanks);
     }catch(err){
-      btn.disabled=false;btn.innerHTML='Send inquiry <span class="arr">\u2192</span>';
+      setSubmitReady(btn);
       let msg=form.querySelector('.form-error');
-      if(!msg){msg=document.createElement('span');msg.className='form-error note';msg.style.color='var(--dark-amaranth)';form.querySelector('.actions').prepend(msg);}
+      if(!msg){
+        msg=document.createElement('span');
+        msg.className='form-error note';
+        msg.style.color='var(--dark-amaranth)';
+        msg.setAttribute('role','alert');
+        form.querySelector('.actions').prepend(msg);
+      }
       msg.textContent='Something went wrong \u2014 please email chenobie.designs@gmail.com';
     }
   });
@@ -577,49 +747,99 @@
   // second `drafts.*` document, so without it every in-progress edit shows up as a
   // duplicate card (and this dataset is public, so drafts are world-readable).
   // title is a tiebreaker so order is stable before "Reset Order" assigns ranks.
-  const GROQ=`{"pieces":*[_type=="piece" && !(_id in path("drafts.**"))]|order(orderRank,title){"cat":category,"name":title,meta,year,tag,"img":images[0].asset->url},`
-    +`"settings":*[_type=="siteSettings" && !(_id in path("drafts.**"))][0]{heroHello,heroHeadingLead,heroHeadingEmphasis,heroLede,heroLocaleTags,"heroPortrait":heroPortrait.asset->url,`
-    +`opbEyebrow,opbBody,opbDateLabel,opbArticleUrl,"opbImage":opbImage.asset->url,`
+  const GROQ=`{"pieces":*[_type=="piece" && !(_id in path("drafts.**"))]|order(orderRank,title){"cat":category,"name":title,meta,year,tag,"alt":images[0].alt,"img":images[0].asset->url},`
+    +`"settings":*[_type=="siteSettings" && !(_id in path("drafts.**"))][0]{heroHello,heroHeadingLead,heroHeadingEmphasis,heroLede,heroLocaleTags,"heroPortrait":heroPortrait.asset->url,"heroPortraitAlt":heroPortrait.alt,`
+    +`opbEyebrow,opbBody,opbDateLabel,opbArticleUrl,"opbImage":opbImage.asset->url,"opbImageAlt":opbImage.alt,`
     +`commissionEyebrow,commissionHeading,commissionHeadingEmphasis,commissionIntro,commissionSteps}}`;
 
   function applySettings(s){
     if(!s)return;
     setText('heroHello',s.heroHello); setText('heroHeadLead',s.heroHeadingLead); setText('heroHeadEm',s.heroHeadingEmphasis);
     setText('heroLede',s.heroLede);
-    if(Array.isArray(s.heroLocaleTags)&&s.heroLocaleTags.length)
-      document.getElementById('heroLocale').innerHTML=s.heroLocaleTags.map(t=>`<span>${esc(t)}</span>`).join('');
-    if(s.heroPortrait){
+    if(Array.isArray(s.heroLocaleTags)){
+      const tags=s.heroLocaleTags.filter(t=>typeof t==='string' && t.trim());
+      if(tags.length){
+        const loc=document.getElementById('heroLocale');
+        loc.replaceChildren();
+        tags.forEach(t=>{
+          const span=document.createElement('span');
+          span.textContent=t;
+          loc.appendChild(span);
+        });
+      }
+    }
+    const portraitSrc=imgUrl(s.heroPortrait,'w=900&h=1125&fit=crop&auto=format&q=82');
+    if(portraitSrc){
       const pt=document.getElementById('heroPortrait');
       pt.classList.remove('is-placeholder');
       const note=pt.querySelector('.ph-note'); if(note)note.remove();
       if(!pt.querySelector('img')){const im=document.createElement('img');pt.insertBefore(im,pt.firstChild);}
       const pimg=pt.querySelector('img');
-      pimg.alt='Chenoa Landry, Chenobie Designs';
-      pimg.src=imgUrl(s.heroPortrait,'w=900&h=1125&fit=crop&auto=format&q=82');
+      pimg.alt=text(s.heroPortraitAlt).trim()||'Chenoa Landry, Chenobie Designs';
+      pimg.setAttribute('src', portraitSrc);
     }
     setText('opbEyebrow',s.opbEyebrow); setText('opbBody',s.opbBody); setText('opbDate',s.opbDateLabel);
-    if(s.opbArticleUrl){const rl=document.getElementById('opbReadLink'),fr=document.getElementById('opbFrame');if(rl)rl.href=s.opbArticleUrl;if(fr)fr.href=s.opbArticleUrl;}
-    if(s.opbImage)document.getElementById('opbImg').src=imgUrl(s.opbImage,'w=900&h=1125&fit=crop&auto=format&q=82');
+    const articleHref=safeHttpUrl(s.opbArticleUrl);
+    if(articleHref){
+      const rl=document.getElementById('opbReadLink'), fr=document.getElementById('opbFrame');
+      if(rl) rl.href=articleHref;
+      if(fr) fr.href=articleHref;
+    }
+    const opbEl=document.getElementById('opbImg');
+    const opbSrc=imgUrl(s.opbImage,'w=900&h=1125&fit=crop&auto=format&q=82');
+    if(opbEl && opbSrc) opbEl.setAttribute('src', opbSrc);
+    if(opbEl && text(s.opbImageAlt).trim()) opbEl.alt=text(s.opbImageAlt).trim();
     setText('commissionEyebrow',s.commissionEyebrow); setText('commissionHeadLead',s.commissionHeading); setText('commissionHeadEm',s.commissionHeadingEmphasis);
     setText('commissionIntro',s.commissionIntro);
-    if(Array.isArray(s.commissionSteps)&&s.commissionSteps.length)
-      document.getElementById('commissionSteps').innerHTML=s.commissionSteps.map((st,i)=>
-        `<li><span class="num">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(st.title)}${st.detail?`<small>${esc(st.detail)}</small>`:''}</span></li>`).join('');
+    if(Array.isArray(s.commissionSteps)&&s.commissionSteps.length){
+      const steps=s.commissionSteps.filter(st=>st && (text(st.title)||text(st.detail)));
+      if(steps.length){
+        const ol=document.getElementById('commissionSteps');
+        ol.replaceChildren();
+        steps.forEach((st,i)=>{
+          const li=document.createElement('li');
+          const num=document.createElement('span');
+          num.className='num';
+          num.textContent=String(i+1).padStart(2,'0');
+          const t=document.createElement('span');
+          t.className='t';
+          t.appendChild(document.createTextNode(text(st.title)));
+          if(text(st.detail)){
+            const small=document.createElement('small');
+            small.textContent=text(st.detail);
+            t.appendChild(small);
+          }
+          li.append(num, t);
+          ol.appendChild(li);
+        });
+      }
+    }
   }
 
+  const SANITY_TIMEOUT_MS=8000;
+  function fetchWithTimeout(url, ms){
+    if(typeof AbortSignal!=='undefined' && typeof AbortSignal.timeout==='function')
+      return fetch(url,{signal:AbortSignal.timeout(ms)});
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(), ms);
+    return fetch(url,{signal:ctrl.signal}).finally(()=>clearTimeout(timer));
+  }
   async function init(){
     if(SANITY.projectId&&SANITY.projectId!=='REPLACE_ME'){
       try{
-        const url=`https://${SANITY.projectId}.apicdn.sanity.io/${SANITY.api}/data/query/${SANITY.dataset}?query=${encodeURIComponent(GROQ)}`;
-        const r=await fetch(url);
+        // apicdn is the cached edge. v2024-01-01 defaults to the raw perspective,
+        // which can include drafts, so published is set explicitly. A slow or
+        // rate-limited response falls through to the bundled pieces.
+        const url=`https://${SANITY.projectId}.apicdn.sanity.io/${SANITY.api}/data/query/${SANITY.dataset}?perspective=published&query=${encodeURIComponent(GROQ)}`;
+        const r=await fetchWithTimeout(url, SANITY_TIMEOUT_MS);
         if(r.ok){
           const {result}=await r.json();
           if(result){
             if(result.pieces&&result.pieces.length)PIECES=result.pieces;
             applySettings(result.settings);
           }
-        }else console.warn('Sanity fetch failed:',r.status);
-      }catch(e){console.warn('Sanity unreachable — using fallback content.',e);}
+        }else console.warn('Sanity fetch failed:', r.status, r.status===429 ? '(rate limited, using fallback content)' : '');
+      }catch(e){console.warn('Sanity unreachable or too slow — using fallback content.', e);}
     }
     render();
   }
