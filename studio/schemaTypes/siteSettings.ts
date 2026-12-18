@@ -63,6 +63,15 @@ export default defineType({
       title: 'Portrait photo',
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt text',
+          type: 'string',
+          description:
+            'Describe the portrait for someone who cannot see it. Leave blank to use the default caption.',
+        }),
+      ],
       group: 'hero',
     }),
     defineField({
@@ -106,14 +115,25 @@ export default defineType({
       title: 'Article link',
       type: 'url',
       group: 'opb',
+      description: 'Full https link to the article. Other kinds of links are ignored on the site.',
       initialValue:
         'https://www.opb.org/article/2024/03/30/presbyterian-church-laurelhurst-barbie-village/',
+      validation: (rule) => rule.uri({scheme: ['http', 'https']}),
     }),
     defineField({
       name: 'opbImage',
       title: 'Image',
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt text',
+          type: 'string',
+          description:
+            'Describe this photo for someone who cannot see it. Leave blank to keep the default caption.',
+        }),
+      ],
       group: 'opb',
     }),
 

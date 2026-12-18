@@ -54,7 +54,21 @@ export default defineType({
       title: 'Photos',
       description: 'First photo is the cover. Add more shots of the same piece here.',
       type: 'array',
-      of: [{type: 'image', options: {hotspot: true}}],
+      of: [
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              description:
+                'Describe this photo for someone who cannot see it. Leave blank to use the piece title.',
+            }),
+          ],
+        },
+      ],
       validation: (rule) => rule.min(1),
     }),
     orderRankField({type: 'piece'}),
